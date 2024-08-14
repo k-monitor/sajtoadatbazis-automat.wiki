@@ -96,7 +96,21 @@ source .venv/bin/activate
 
 Ha nem szükséges minden modul használata a `webapp/auto_kmdb/__init__.py` fájlban kommentezzük ki a nem kellő modulokat.
 
-3. futtatás
+3. SSH kapcsolatok felállítása
+
+SSH tunnel az adatbázishoz:
+```bash
+ssh -N -L 9999:127.0.0.1:3306 -p 2267 autokmdb@ahalo.hu
+```
+Ez azonosítás után hozzáférést ad a mysql adatbázishoz a 127.0.0.1:9999 címen.
+
+SSH socks5 proxy:
+```bash
+ssh -D 1080 -f -C -q -N -p 2267 autokmdb@ahalo.hu
+```
+Ez pedig elindít egy SOCKS5 proxy-t a 1080-as porton.
+
+4. futtatás
 indítsuk el a szervert:
 ```bash
 gunicorn auto_kmdb:app --bind 0.0.0.0:8000
