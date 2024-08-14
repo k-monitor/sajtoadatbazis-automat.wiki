@@ -2,23 +2,27 @@
 
 Kell:
 - git
-- python 3.9
-- wget
 
-## Backend
-
-### Telepítés
-
-A backend a frontend-től függetlenül futtatható.
-
-1. repository letöltése
+repository letöltése
 
 ```bash
 git clone https://github.com/k-monitor/sajtoadatbazis-automat
 cd sajtoadatbazis-automat/webapp
 ```
 
-2. egyéb fájlok letöltése
+## Backend
+
+A backend-hez tartozó file-ok a `webapp/auto_kmdb` mappában találhatók.
+
+kell:
+- python 3.9
+- wget
+
+### Telepítés
+
+A backend a frontend-től függetlenül futtatható.
+
+1. egyéb fájlok letöltése
 
 Kategória-klasszifikáló modell letöltése:
 ```bash
@@ -31,7 +35,7 @@ wget 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTJLsof1CkRQ4hkw_bPSxtbpk5
 wget 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTJLsof1CkRQ4hkw_bPSxtbpk5mo1ucUN0iUvZHHEd2SySJLrGOEsGPSbdsQ1JPJOy2ksgvJVPVxuTw/pub?gid=1205893612&single=true&output=csv' -O auto_kmdb/institutions_synonym.csv
 ```
 
-3. Python környezet felépítése
+2. Python környezet felépítése
 
 környezet létrehozása (a `.venv` mappába):
 ```bash
@@ -48,7 +52,7 @@ python függőségek telepítése:
 pip install -r auto_kmdb/requirements.txt
 ```
 
-4. Playwright inicializálása
+3. Playwright inicializálása
 
 Bizonyos sütik megszerzéséhez szükség van böngésző automatizálásra, ezt végzi a playwright.
 
@@ -57,7 +61,7 @@ playwright install firefox
 playwright install-deps
 ```
 
-5. környezeti változók beállítása
+4. környezeti változók beállítása
 
 A `webapp/.env` fájlban be kell állítani a megfelelő értékeket a szerver működéséhez.
 
@@ -100,4 +104,28 @@ gunicorn auto_kmdb:app --bind 0.0.0.0:8000
 
 ## Frontend
 
-[todo]
+A backend-hez tartozó file-ok a `webapp/frontend` mappában találhatók.
+
+Kell:
+- [CORS Everywhere](https://addons.mozilla.org/en-US/firefox/addon/cors-everywhere/) böngésző bővítmény
+- git
+- yarn
+
+1. yarn függőségek telepítése
+
+(`webapp` mappából futtatva)
+
+```bash
+cd frontend
+yarn install
+```
+
+2. futtatás
+
+a `BASE_URL` környezeti változó adja meg a backend elérését
+
+```bash
+BASE_URL=http://localhost:8000 yarn dev
+```
+
+Mivel a `http://localhost:8000` (ahol a backend fut) és a `http://localhost:3000` (ahol a frontend megnyílik) nem azonos címek, ezért ez most CORS hibát adna. Ennek kivédésére azt az egyszerű módszert alkalmazom, hogy bekapcsolom a CORS Everywhere bővítményt. Ezt csak külön fejlesztésre használt böngészőben ajánlom, különben ez biztonsági kockázatokat hordoz magában.
