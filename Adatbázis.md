@@ -260,3 +260,75 @@ A `news_institutions` tábla az intézményekkel kapcsolatos információkat tá
 10. **import_id**
     - Típus: INT
     - Leírás: Ismeretlen funkció.
+
+#### news_institutions_link tábla
+
+A `news_institutions_link` tábla a hírek és az intézmények közötti kapcsolatokat tárolja.
+
+##### Oszlopok
+
+1. **news_id**
+   - Típus: INT
+   - Leírás: A hír egyedi azonosítója a `news_news` táblából.
+
+2. **institution_id**
+   - Típus: INT
+   - Leírás: Az intézmény egyedi azonosítója a `news_institutions` táblából.
+
+#### news_lang tábla
+
+A `news_lang` tábla a hírek különböző nyelvi verzióit tárolja.
+
+##### Oszlopok
+
+1. **nlid**
+   - Típus: INT
+   - Leírás: A nyelvi hír egyedi azonosítója.
+
+2. **news_id**
+   - Típus: INT
+   - Leírás: A hír egyedi azonosítója a `news_news` táblából.
+
+3. **lang**
+   - Típus: VARCHAR
+   - Leírás: A nyelvi kód, amely a rekord nyelvét jelöli (pl. 'hu' a magyar nyelvhez).
+
+4. **name**
+   - Típus: VARCHAR
+   - Leírás: A hír címe.
+
+5. **subhead**
+   - Típus: TEXT
+   - Leírás: ?
+
+6. **lead**
+   - Típus: TEXT
+   - Leírás: ?
+
+7. **teaser**
+   - Típus: TEXT
+   - Leírás: A hír rövid kivonata/bevezetője.
+
+8. **bodytext**
+   - Típus: TEXT
+   - Leírás: ?
+
+9. **articletext**
+   - Típus: TEXT
+   - Leírás: A hír teljes cikk szövege.
+
+10. **alias**
+    - Típus: VARCHAR
+    - Leírás: A hír alias neve, amely az URL-ben használható.
+
+11. **seo_url_default**
+    - Típus: VARCHAR
+    - Leírás: A hír alapértelmezett SEO URL-je.
+
+12. **meta_description**
+    - Típus: TEXT
+    - Leírás: ?
+
+13. **meta_keywords**
+    - Típus: TEXT
+    - Leírás: ?
