@@ -39,9 +39,29 @@ Az ssh kulcsot `autokmdb_key` néven a `webapp/secrets` mappába kell másolni.
 
 3. A szerver indítása:
 
-```
+```bash
 cd webapp
 docker-compose up
 # vagy
 podman-compose up
 ```
+
+4. reverse proxy:
+
+nginx-config:
+```nginx
+    server {
+        listen *:80;
+        server_name [szerver címe];
+        location /api/ {
+                proxy_set_header Host $host;
+                proxy_pass http://localhost:8080/api/;
+        }
+        location /{
+                proxy_set_header Host $host;
+                proxy_pass http://localhost:8082/autokmdb/;
+        }
+    }
+```
+
+A `[szerver címe]`-t át kell írni az konténert futtató szerver címére.
