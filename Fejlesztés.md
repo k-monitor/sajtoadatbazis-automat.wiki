@@ -97,3 +97,7 @@ indítsuk el a szervert:
 ```bash
 gunicorn auto_kmdb:app --bind 0.0.0.0:8000
 ```
+
+## Frontend
+
+[todo]
