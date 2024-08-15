@@ -332,3 +332,102 @@ A `news_lang` tábla a hírek különböző nyelvi verzióit tárolja.
 13. **meta_keywords**
     - Típus: TEXT
     - Leírás: ?
+
+... [todo]
+
+### autokmdb
+
+#### autokmdb_news tábla
+
+Az `autokmdb_news` tábla a rendszer által látott híreket tartalmazza.
+
+##### Oszlopok
+
+1. **id** (Hír ID)
+   - Típus: INT
+   - Leírás: A hír egyedi azonosítója.
+
+2. **news_id**
+   - Típus: INT (opcionális)
+   - Leírás: Amennyiben a hír bekerült a `news_news` táblába (mert adatbázisba illőnek lett megjelölve), ez az id jelöli a `news_news` beli `news_id`-t. Egyéb esetben NULL.
+
+3. **source**
+   - Típus: INT
+   - Leírás: Azt jelöli, hogy milyen forrásból került a rendszerbe a hír. `0`: automatikusan rss-ből, `1`: manuálisan hozzáadott.
+
+4. **source_url**
+   - Típus: VARCHAR(512)
+   - Leírás: A forrás url, amivel a cikk bekerült a rendszerbe. RSS esetén az RSS-ben megadott url, manuális esetben az az URL, amit a felhasználó megadott.
+
+5. **clean_url**
+   - Típus: VARCHAR(512)
+   - Leírás: A tisztított url, ami a source_url tisztított változata. Például a query paraméterek el lettek távolítva és a http le lett cserélve https-re.
+
+6. **newspaper_name**
+   - Típus: VARCHAR(512)
+   - Leírás: Hírportál neve, amiben a cikk megjelent.
+
+
+7. **newspaper_id**
+   - Típus: INT
+   - Leírás: Hírportál id-je, amiben a cikk megjelent.
+
+8. **text**
+   - Típus: MEDIUMTEXT
+   - Leírás: A cikk teljes szövegtörzse.
+
+9. **title**
+   - Típus: VARCHAR(512)
+   - Leírás: A cikk címe.
+
+10. **author**
+   - Típus: VARCHAR(512)
+   - Leírás: A cikk szerzője/szerzői.
+
+11. **description**
+   - Típus: VARCHAR(1024)
+   - Leírás: A cikk röveid bevezetője/lead-je.
+
+12. **classification_score**
+   - Típus: DOUBLE (0 és 1 között)
+   - Leírás: A klasszifikációs pontszám, ami azt jelöli, hogy a cikk a klasszifikációs modell szerint mennyire illik az adatbázisba. (1: nagyon, 0: nagyon nem)
+
+13. **classification_label**
+   - Típus: INT (0 vagy 1)
+   - Leírás: A klasszifikációs címke, ami a modell végső döntését mutatja a cikk klasszifikációjával kapcsolatban. A score alapján számítja ki a modell: `ha classification_score > x, akkor 1, egyébként 0`
+
+14. **annotation_label**
+   - Típus: INT (0 vagy 1)
+   - Leírás: Az annotációs címke, ami az emberi döntést mutatja a cikkel kapcsolatban.
+
+15. **skip_reason**
+   - Típus: INT
+   - Leírás: Azt mutatja, hogy a cikk ki lett-e hagyva és ha igen, akkor miért. `NULL`: nincs kihagyva `2`: átvett cikk. `3`: letöltési hiba. `4`: feldolgozási hiba. 
+
+16. **processing_step**
+   - Típus: INT
+   - Leírás: Feldolgozási lépés. 0: hozzá lett adva. 1: le van töltve. 2: klasszifikálva van. 3: entitások ki vannak nyerve. 4: kulcsszavak ki vannak nyerve. 5: kész (emberi felülbírálat megtörtént)
+
+17. **cre_time**
+    - Típus: TIMESTAMP
+    - Leírás: A cikk létrehozásának időpontja.
+
+18. **mod_time**
+    - Típus: TIMESTAMP
+    - Leírás: A cikk utolsó módosításának időpontja.
+
+19. **mod_id**
+    - Típus: INT
+    - Leírás: A cikket utoljára módosító felhasználó azonosítója.
+
+20. **version_number**
+    - Típus: INT
+    - Leírás: Az adatbázis verziózásához szükséges szám.
+
+21. **negative_reason**
+    - Típus: INT
+    - Leírás: Azt mutatja, hogy a cikk milyen okból lett elutasítva emberi felülvizsgálat során. 0: Nem releváns (nem illik az adatbázisba), 1: Átvett (már szerepel azonos cikk az adatbázisban olyan hírportálról, amit követünk). 2: külföldi, 3: Már szerepel (az eredeti cikknek - amitől ez a cikk át lett véve - a hírportálját nem követjük, de máshonnan már szerepel a cikk). 100: egyéb
+
+22. **is_paywalled**
+    - Típus: INT
+    - Leírás: Az adott cikk paywall mögött van.
