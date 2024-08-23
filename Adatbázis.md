@@ -432,7 +432,7 @@ Az `autokmdb_news` tábla a rendszer által látott híreket tartalmazza.
     - Típus: INT
     - Leírás: Az adott cikk paywall mögött van.
 
-#### news_lang tábla
+#### autokmdb_persons tábla
 
 A `autokmdb_persons` tábla az autokmdb-ben tárolt hírekhez tartozó személyeket tartalmazza.
 
@@ -474,18 +474,196 @@ A `autokmdb_persons` tábla az autokmdb-ben tárolt hírekhez tartozó személye
    - Típus: INT (0 vagy 1)
    - Leírás: A modell döntése arról, hogy a személy korrupcióhoz kötődik.
 
-10. **cre_time**
+10. **annotation_label**
+   - Típus: INT (0 vagy 1)
+   - Leírás: Az ellenőrző ember döntése arról, hogy a személy korrupcióhoz kötődik.
+
+11. **cre_time**
    - Típus: TIMESTAMP
    - Leírás: A személy létrehozásának ideje.
 
-11. **mod_time**
+12. **mod_time**
    - Típus: TIMESTAMP
    - Leírás: A személy módosításának ideje.
 
-12. **mod_id**
+13. **mod_id**
    - Típus: INT
    - Leírás: A személyt utoljára módosító felhasználó id-je.
 
-13. **version_number**
+14. **version_number**
+   - Típus: INT
+   - Leírás: Nincs használva.
+
+#### autokmdb_institutions tábla
+
+A `autokmdb_institutions` tábla az autokmdb-ben tárolt hírekhez tartozó intézményeket tartalmazza.
+
+##### Oszlopok
+
+1. **id**
+   - Típus: INT
+   - Leírás: Az intézmény id-je.
+
+2. **autokmdb_news_id**
+   - Típus: INT
+   - Leírás: Az autokmdb beli hír id-je, amihez az intézmény tartozik.
+
+3. **institution_name**
+   - Típus: VARCHAR(512)
+   - Leírás: Az intézmény neve, ahogy a kmdb-ben szerepel (majd).
+
+4. **institution_id**
+   - Típus: INT
+   - Leírás: Az intézmény kmdb beli id-je.
+
+5. **found_name**
+   - Típus: VARCHAR(512)
+   - Leírás: Az intézmény neve, ahogy a cikkben szerepel.
+
+6. **found_position**
+   - Típus: INT
+   - Leírás: Az intézmény cikkben talált pozíciója karakter számban.
+
+7. **name**
+   - Típus: VARCHAR(512)
+   - Leírás: Az intézmény neve feldolgozás közbeni megjelenítésre.
+
+8. **classification_score**
+   - Típus: DOUBLE (0 és 1 között)
+   - Leírás: Az intézmény klasszifikációs értéke, 1: a modell szerint köze lehet korrupcióhoz, 0: egyéb okból szerepel a cikkben.
+
+9. **classification_label**
+   - Típus: INT (0 vagy 1)
+   - Leírás: A modell döntése arról, hogy az intézmény korrupcióhoz kötődik.
+
+10. **annotation_label**
+   - Típus: INT (0 vagy 1)
+   - Leírás: Az ellenőrző ember döntése arról, hogy az intézmény korrupcióhoz kötődik.
+
+11. **cre_time**
+   - Típus: TIMESTAMP
+   - Leírás: Az intézmény létrehozásának ideje.
+
+12. **mod_time**
+   - Típus: TIMESTAMP
+   - Leírás: Az intézmény módosításának ideje.
+
+13. **mod_id**
+   - Típus: INT
+   - Leírás: Az intézményt utoljára módosító felhasználó id-je.
+
+14. **version_number**
+   - Típus: INT
+   - Leírás: Nincs használva.
+
+#### autokmdb_places tábla
+
+A `autokmdb_places` tábla az autokmdb-ben tárolt hírekhez tartozó helyszínket tartalmazza.
+
+##### Oszlopok
+
+1. **id**
+   - Típus: INT
+   - Leírás: A helyszín id-je.
+
+2. **autokmdb_news_id**
+   - Típus: INT
+   - Leírás: Az autokmdb beli hír id-je, amihez a helyszín tartozik.
+
+3. **place_name**
+   - Típus: VARCHAR(512)
+   - Leírás: A helyszín neve, ahogy a kmdb-ben szerepel (majd).
+
+4. **place_id**
+   - Típus: INT
+   - Leírás: A helyszín kmdb beli id-je.
+
+5. **found_name**
+   - Típus: VARCHAR(512)
+   - Leírás: A helyszín neve, ahogy a cikkben szerepel.
+
+6. **found_position**
+   - Típus: INT
+   - Leírás: A helyszín cikkben talált pozíciója karakter számban.
+
+7. **name**
+   - Típus: VARCHAR(512)
+   - Leírás: A helyszín neve feldolgozás közbeni megjelenítésre.
+
+8. **classification_score**
+   - Típus: DOUBLE (0 és 1 között)
+   - Leírás: A helyszín klasszifikációs értéke, 1: a modell szerint köze lehet korrupcióhoz, 0: egyéb okból szerepel a cikkben.
+
+9. **classification_label**
+   - Típus: INT (0 vagy 1)
+   - Leírás: A modell döntése arról, hogy a helyszín korrupcióhoz kötődik.
+
+10. **annotation_label**
+   - Típus: INT (0 vagy 1)
+   - Leírás: Az ellenőrző ember döntése arról, hogy a helyszín korrupcióhoz kötődik.
+
+11. **cre_time**
+   - Típus: TIMESTAMP
+   - Leírás: A helyszín létrehozásának ideje.
+
+12. **mod_time**
+   - Típus: TIMESTAMP
+   - Leírás: A helyszín módosításának ideje.
+
+13. **mod_id**
+   - Típus: INT
+   - Leírás: A helyszínt utoljára módosító felhasználó id-je.
+
+14. **version_number**
+   - Típus: INT
+   - Leírás: Nincs használva.
+
+#### autokmdb_others tábla
+
+A `autokmdb_others` tábla az autokmdb-ben tárolt hírekhez tartozó egyéb címkéket tartalmazza.
+
+##### Oszlopok
+
+1. **id**
+   - Típus: INT
+   - Leírás: Az egyéb címke id-je.
+
+2. **autokmdb_news_id**
+   - Típus: INT
+   - Leírás: Az autokmdb beli hír id-je, amihez az egyéb címke tartozik.
+
+3. **other_id**
+   - Típus: INT
+   - Leírás: Az egyéb címke kmdb beli id-je.
+
+4. **name**
+   - Típus: VARCHAR(512)
+   - Leírás: Az egyéb címke neve feldolgozás közbeni megjelenítésre.
+
+5. **classification_score**
+   - Típus: DOUBLE (0 és 1 között)
+   - Leírás: Az egyéb címke klasszifikációs értéke, 1: a modell szerint köze lehet korrupcióhoz, 0: egyéb okból szerepel a cikkben.
+
+6. **classification_label**
+   - Típus: INT (0 vagy 1)
+   - Leírás: A modell döntése arról, hogy az egyéb címke korrupcióhoz kötődik.
+
+7. **annotation_label**
+   - Típus: INT (0 vagy 1)
+   - Leírás: Az ellenőrző ember döntése arról, hogy az egyéb címke korrupcióhoz kötődik.
+
+8. **cre_time**
+   - Típus: TIMESTAMP
+   - Leírás: Az egyéb címke létrehozásának ideje.
+
+9. **mod_time**
+   - Típus: TIMESTAMP
+   - Leírás: Az egyéb címke módosításának ideje.
+
+10. **mod_id**
+   - Típus: INT
+   - Leírás: Az egyéb címkét utoljára módosító felhasználó id-je.
+
+11. **version_number**
    - Típus: INT
    - Leírás: Nincs használva.
