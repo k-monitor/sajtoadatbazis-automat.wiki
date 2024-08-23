@@ -17,6 +17,9 @@ mysql -h 127.0.0.1 -P 9999 -u autokmdb -p autokmdb
 
 ### kmdb
 
+> [!WARNING]  
+> Ez még nem teljes.
+
 #### news_categories tábla
 
 A `news_categories` tábla a hírkategóriákról tartalmaz adatokat.
