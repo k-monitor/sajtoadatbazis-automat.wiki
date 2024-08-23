@@ -667,3 +667,25 @@ A `autokmdb_others` tábla az autokmdb-ben tárolt hírekhez tartozó egyéb cí
 11. **version_number**
    - Típus: INT
    - Leírás: Nincs használva.
+
+#### autokmdb_keyword_synonyms tábla
+
+A `autokmdb_keyword_synonyms` tábla a rendszerben használt egyéb kulcsszavakhoz tartozó szinonímákat tárolja.
+
+##### Oszlopok
+
+1. **id**
+   - Típus: INT
+   - Leírás: Az összekapcsolás id-je.
+
+2. **synonym**
+   - Típus: VARCHAR(255)
+   - Leírás: A szinoníma szövege.
+
+3. **synonym**
+   - Típus: VARCHAR(255)
+   - Leírás: Az eredeti kulcsszó szövege.
+
+4. **db_id**
+   - Típus: INT
+   - Leírás: Az eredeti kulcsszó kmdb beli id-je.
