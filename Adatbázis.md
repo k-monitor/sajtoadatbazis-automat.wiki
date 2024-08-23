@@ -431,3 +431,61 @@ Az `autokmdb_news` tábla a rendszer által látott híreket tartalmazza.
 22. **is_paywalled**
     - Típus: INT
     - Leírás: Az adott cikk paywall mögött van.
+
+#### news_lang tábla
+
+A `autokmdb_persons` tábla az autokmdb-ben tárolt hírekhez tartozó személyeket tartalmazza.
+
+##### Oszlopok
+
+1. **id**
+   - Típus: INT
+   - Leírás: A személy id-je.
+
+2. **autokmdb_news_id**
+   - Típus: INT
+   - Leírás: Az autokmdb beli hír id-je, amihez a személy tartozik.
+
+3. **person_name**
+   - Típus: VARCHAR(512)
+   - Leírás: A személy neve, ahogy a kmdb-ben szerepel (majd).
+
+4. **person_id**
+   - Típus: INT
+   - Leírás: A személy kmdb beli id-je.
+
+5. **found_name**
+   - Típus: VARCHAR(512)
+   - Leírás: A személy neve, ahogy a cikkben szerepel.
+
+6. **found_position**
+   - Típus: INT
+   - Leírás: A személy cikkben talált pozíciója karakter számban.
+
+7. **name**
+   - Típus: VARCHAR(512)
+   - Leírás: A személy neve feldolgozás közbeni megjelenítésre.
+
+8. **classification_score**
+   - Típus: DOUBLE (0 és 1 között)
+   - Leírás: A személy klasszifikációs értéke, 1: a modell szerint köze lehet korrupcióhoz, 0: egyéb okból szerepel a cikkben.
+
+9. **classification_label**
+   - Típus: INT (0 vagy 1)
+   - Leírás: A modell döntése arról, hogy a személy korrupcióhoz kötődik.
+
+10. **cre_time**
+   - Típus: TIMESTAMP
+   - Leírás: A személy létrehozásának ideje.
+
+11. **mod_time**
+   - Típus: TIMESTAMP
+   - Leírás: A személy módosításának ideje.
+
+12. **mod_id**
+   - Típus: INT
+   - Leírás: A személyt utoljára módosító felhasználó id-je.
+
+13. **version_number**
+   - Típus: INT
+   - Leírás: Nincs használva.
