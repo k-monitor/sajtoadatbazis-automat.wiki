@@ -52,3 +52,20 @@ Manuálisan hozzáadott cikkeknél feltételezhető, hogy a felhasználó azért
 
 Az adatbázis a cikkek kategóriájánál megkülönböztet magyar, EU-s és világ híreket, ezt a besorolást is a korábban említett BERT modell végzi.
 
+## Entitások
+
+### Entitáskinyerő
+
+Az entitások kinyerését egy finomhangolt BERT modell végzi.
+
+### Entitások linkelése
+
+TODO
+
+## Kulcsszavak
+
+TODO
+
+## Emberi felülbírálás
+
+TODO
