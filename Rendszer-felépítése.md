@@ -1,3 +1,5 @@
+Ez a rendszernek egy magasabb szintű, technikai részleteket csak alacsonyabb mértékben bemutató leírása.
+
 ## Cikkek gyűjtése
 
 ### RSS
@@ -33,4 +35,20 @@ A cikk szerzőit is eltárolja a rendszer, bár ehhez még több custom parsolá
 Ha a cikk manuálisan lett hozzáadva, akkor ezen a ponton még nincs meg a publikálás dátuma, ezt ilyenkor szintén a newspaper4k-val tudjuk kinyerni.
 
 Időnként a feldolgozás hibára fut. Ezt az adatbázisban el kell menteni és egy idő után újra próbálkozik a rendszer, ezt pár alkalommal teszi, míg végül feladja.
+
+## Cikkek klasszifikációja
+
+### Adatbázisba illőség
+
+A rendszer elsődleges feladata, hogy az adatbázisba illő cikkeket gyűjtse.
+
+Ezt egy bináris (két osztályos) klasszifikációra tanított BERT modell végzi. Ez egy 0 és 1 közötti számmal jelzi, hogy mennyire érzi adatbázisba illőnek a cikket. A rendszerhez meg lett állapítva egy küszöbérték, ami felett a döntés az, hogy adatbázisba illik és alatta az, hogy nem illik bele.
+
+Az osztályozáshoz csak a cikk címét és rövid leírását (lead) veszi figyelembe a modell.
+
+Manuálisan hozzáadott cikkeknél feltételezhető, hogy a felhasználó azért adja hozzá a cikket, mert az az adatbázisba illik. Ebben az esetben az automatikus osztályozás eredményét nem vesszük figyelembe.
+
+### Cikk kategóriája
+
+Az adatbázis a cikkek kategóriájánál megkülönböztet magyar, EU-s és világ híreket, ezt a besorolást is a korábban említett BERT modell végzi.
 
