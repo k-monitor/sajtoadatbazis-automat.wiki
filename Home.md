@@ -4,5 +4,5 @@
 * [fejlesztés](https://github.com/k-monitor/sajtoadatbazis-automat/wiki/Fejleszt%C3%A9s)
 * használat [todo]
 * ai modellek [todo]
-* [adatbázis](https://github.com/k-monitor/sajtoadatbazis-automat/wiki/Adatb%C3%A1zis) [todo]
-* rendszer felépítése [todo]
+* [adatbázis](https://github.com/k-monitor/sajtoadatbazis-automat/wiki/Adatb%C3%A1zis)
+* [rendszer felépítése](https://github.com/k-monitor/sajtoadatbazis-automat/wiki/Rendszer-fel%C3%A9p%C3%ADt%C3%A9se)
