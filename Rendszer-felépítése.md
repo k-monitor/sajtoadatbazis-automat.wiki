@@ -56,7 +56,9 @@ Az adatbázis a cikkek kategóriájánál megkülönböztet magyar, EU-s és vil
 
 ### Entitáskinyerő
 
-Az entitások kinyerését egy finomhangolt BERT modell végzi.
+Az entitások kinyerését egy finomhangolt BERT modell végzi. Ez megadja az entitás pozícióját, típusát és a típus valószínűségét. A típus lehet: -személy, +személy, -intézmény, +intézmény, -hely, +hely (ahol a `+` jelenti a korrupcióhoz kötődő és negatív a cikkben egyéb okból előforduló entitást).
+
+Voltak esetek, amikor rövid szórészeket vagy toldalékokat külön entitásként érzékelt a modell. Másik gyakori hiba pedig az volt, hogy szétválasztott egybeírt szavakat. Mindkét típusú hibát utófeldolgozással sikerült javítani. 
 
 ### Entitások linkelése
 
@@ -64,8 +66,11 @@ TODO
 
 ## Kulcsszavak
 
-TODO
+A kulcsszavak meghatározására jelenleg nincsen gépi tanulás alapú modellünk. Helyette egyszerű szó-szerinti egyezés alpaján ismeri fel a rendszer. Ehhez egy szinonímaszótárat is alkalmazunk.
 
 ## Emberi felülbírálás
 
-TODO
+A talált - potenciálisan adatbázisba illő - cikkeket egy webes felületen jelenítjük meg. Ennek elsősorban az a feladata, hogy a cikkeket az AI után le lehessen ellenőrizni, és szükség esetén javítani is lehessen. A jelenlegi változatban még aktív emberi felügyelet kell és nem is minden opcióból jelöli ki automatikusan a modell szerint helyes verziót.
+
+### Cikk fázisai
+
