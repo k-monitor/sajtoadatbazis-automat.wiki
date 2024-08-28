@@ -1,7 +1,5 @@
 Ez a rendszernek egy magasabb szintű, technikai részleteket csak alacsonyabb mértékben bemutató leírása.
 
-![cikk fázisainak folyamatábrája](https://raw.githubusercontent.com/k-monitor/sajtoadatbazis-automat/main/assets/article_states.drawio.png)
-
 ## Cikkek gyűjtése
 
 ### RSS
@@ -76,3 +74,4 @@ A talált - potenciálisan adatbázisba illő - cikkeket egy webes felületen je
 
 ### Cikk fázisai
 
+![cikk fázisainak folyamatábrája](https://raw.githubusercontent.com/k-monitor/sajtoadatbazis-automat/main/assets/article_states.drawio.png)
