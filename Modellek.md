@@ -20,11 +20,11 @@ A klasszifikációhoz a cikk címe és a rövid leírása (lead) van felhasznál
 
 [Tanító notebook](https://github.com/k-monitor/sajtoadatbazis-automat/blob/main/train/train_article_classification.ipynb)
 
-## Kategória klassifikáció
+## Kategória klasszifikáció
 
 [K-Monitor/kmdb_classification_category](https://huggingface.co/K-Monitor/kmdb_classification_category)
 
-Ez egy SVM klassifikáló modell, ami a kmdb_classification_hubert modell kimeneti logit-jai felett lett tanítva.
+Ez egy SVM klasszifikáló modell, ami a kmdb_classification_hubert modell kimeneti logit-jai felett lett tanítva.
 
 ### Adathalmaz
 
