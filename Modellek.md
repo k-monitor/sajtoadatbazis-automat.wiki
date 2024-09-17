@@ -24,10 +24,12 @@ A klasszifikációhoz a cikk címe és a rövid leírása (lead) van felhasznál
 
 [K-Monitor/kmdb_classification_category](https://huggingface.co/K-Monitor/kmdb_classification_category)
 
-[tanító notebook](https://github.com/k-monitor/sajtoadatbazis-automat/blob/main/train/train_category_classification.ipynb)
-
 Ez egy SVM klassifikáló modell, ami a kmdb_classification_hubert modell kimeneti logit-jai felett lett tanítva.
 
 ### Adathalmaz
 
 A [K-Monitor/kmdb_base](https://huggingface.co/datasets/K-Monitor/kmdb_base) tartalmazza a cikkek kategóriáit. Mivel a logitok alapján klasszifikál a modell, azokat le kell generálni a cikk cím+lead-ből.
+
+### Tanítás
+
+[tanító notebook](https://github.com/k-monitor/sajtoadatbazis-automat/blob/main/train/train_category_classification.ipynb)
