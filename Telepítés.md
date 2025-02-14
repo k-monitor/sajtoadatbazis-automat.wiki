@@ -68,9 +68,16 @@ nginx-config:
     server {
         listen *:80;
         server_name [szerver címe];
+
+        error_page 502 /502.html;
+        location = /502.html {
+            root /var/www/autokmdb;                        
+            internal;
+        }
+
         location /api/ {
                 proxy_set_header Host $host;
-                proxy_pass http://localhost:8080/api/;
+                proxy_pass http://localhost:8083/api/;
         }
         location /{
                 proxy_set_header Host $host;
@@ -80,3 +87,10 @@ nginx-config:
 ```
 
 A `[szerver címe]`-t át kell írni az konténert futtató szerver címére.
+
+Az éles változat külön domain alatt szolgálja a backend API-t, ezért a CORS konfiguráció módosítására is szükség van:
+```nginx
+            add_header 'Access-Control-Allow-Origin' 'https://adatbazis.k-monitor.hu' always;
+            add_header 'Access-Control-Allow-Headers' 'Origin, X-Requested-With, Content-Type, Accept, authorization' always;
+            add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS, PUT, DELETE' always;
+```
