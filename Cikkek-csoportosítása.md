@@ -4,6 +4,8 @@ A csoportosításhoz a klasszifikációhoz használt bert modell által generál
 
 Cikkeket csak akkor helyezünk vector store-ba, ha klasszifikáció szerint adatbázisba illik.
 
+Vector store-nak a [ChromaDB](https://trychroma.com/) [perzisztens kliense](https://docs.trychroma.com/docs/run-chroma/persistent-client) egy jó megoldásnak tűnik.
+
 `autokmdb_news_groups` tábla oszlopai: `id`, `autokmdb_id`, `is_main`
 
 Az `autokmdb_news` táblába bekerül a `group_id`, ami a autokmdb_news_groups `id` értékével van összekötve.
