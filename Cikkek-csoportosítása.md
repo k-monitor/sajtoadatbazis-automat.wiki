@@ -1,0 +1,12 @@
+**Ez egyelőre tervezés, még nincsenek implementálva a leírt dolgok.**
+
+A csoportosításhoz a klasszifikációhoz használt bert modell által generált embeddingeket használjuk. Ezeket vector store-ba mentjük, a cikkek id-jával együtt. Amikor új cikk bekerül, a klasszifikáció futtatásakor az embeddinghez megkeressük x érzékenységgel a hozzá hasonló vektorokat (cikkeket). Ha van találat hozzáadunk az `autokmdb_news_groups` táblába új sort az eredeti cikkhez és az új cikkhez is.
+
+`autokmdb_news_groups` tábla oszlopai: `id`, `autokmdb_id`, `is_main`
+
+Az `autokmdb_news` táblába bekerül a `group_id`, ami a autokmdb_news_groups `id` értékével van összekötve.
+
+Alapból az időben első cikk kapja meg az `is_main`-re az igaz értéket, de ez utólag módosítható a felületről.
+
+A felületről kiszedhető cikk a csoportokból.
+
