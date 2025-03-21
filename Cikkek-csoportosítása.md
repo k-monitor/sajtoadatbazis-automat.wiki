@@ -14,3 +14,14 @@ Alapból az időben első cikk kapja meg az `is_main`-re az igaz értéket, de e
 
 A felületről kiszedhető cikk a csoportokból.
 
+Egy példa query a cikkek csoportosított lekérésére (llm generált):
+```sql
+SELECT n.*
+FROM autokmdb_news n
+JOIN (SELECT DISTINCT COALESCE(group_id, id) AS selected_group
+      FROM autokmdb_news
+      ORDER BY cre_time DESC
+      LIMIT 10 OFFSET 0) ga
+ON COALESCE(n.group_id, n.id) = ga.selected_group
+ORDER BY n.cre_time DESC;
+```
