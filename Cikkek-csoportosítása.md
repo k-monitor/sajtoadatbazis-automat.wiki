@@ -6,7 +6,7 @@ Cikkeket csak akkor helyezünk vector store-ba, ha klasszifikáció szerint adat
 
 Vector store-nak a [ChromaDB](https://trychroma.com/) [perzisztens kliense](https://docs.trychroma.com/docs/run-chroma/persistent-client) egy jó megoldásnak tűnik.
 
-`autokmdb_news_groups` tábla oszlopai: `id`, `autokmdb_news_id`, `is_main`
+`autokmdb_news_groups` tábla oszlopai: `group_id`, `autokmdb_news_id`, `is_main`
 
 Az `autokmdb_news` táblába bekerül a `group_id`, ami a autokmdb_news_groups `id` értékével van összekötve.
 
@@ -14,18 +14,16 @@ Alapból az időben első cikk kapja meg az `is_main`-re az igaz értéket, de e
 
 A felületről kiszedhető cikk a csoportokból.
 
-Egy példa query a cikkek csoportosított lekérésére (llm generált):
-```sql
-SELECT n.*
-FROM autokmdb_news n
-JOIN (SELECT DISTINCT COALESCE(group_id, id) AS selected_group
-      FROM autokmdb_news
-      ORDER BY cre_time DESC
-      LIMIT 10 OFFSET 0) ga
-ON COALESCE(n.group_id, n.id) = ga.selected_group
-ORDER BY n.cre_time DESC;
-```
-
 A chromadb alapból nem tud hasonlósági threshold alapján találatok adni, csak a top n találatot. Ezt ki tudjuk küszöbölni azzal, ha mindig megkérjük top n találatra és azokat leszűkítjük azokra, amiknél a hasonlósági score kisebb, mint a threshold.
 
 Csoportosításnál nem csak hasonlóságot akarunk nézni, hanem azt is, hogy azonos napon került ki a cikk.
+
+## Szűrés, megjelenítés
+
+Azt szeretnénk, ha a csoport mindig megjelenne, amikor a csoport egyik cikkére alkalmazható a szűrő.
+
+## Státuszok
+
+A cikk mindaddig jelenjen meg, amíg az egyik cikk benne nincs "pool-ba" helyezve vagyis elismerve, hogy tényleg a fő cikk egy átvétele.
+
+Cikkeket ki is lehet emelni csoportból, ha az nem a fő cikk egy átvétele.
