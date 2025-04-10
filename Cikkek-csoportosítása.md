@@ -1,5 +1,3 @@
-**Ez egyelőre tervezés, még nincsenek implementálva a leírt dolgok.**
-
 A csoportosításhoz a klasszifikációhoz használt bert modell által generált embeddingeket használjuk. Ezeket vector store-ba mentjük, a cikkek id-jával együtt. Amikor új cikk bekerül, a klasszifikáció futtatásakor az embeddinghez megkeressük x érzékenységgel a hozzá hasonló vektorokat (cikkeket). Ha van találat hozzáadunk az `autokmdb_news_groups` táblába új sort az eredeti cikkhez és az új cikkhez is.
 
 Cikkeket csak akkor helyezünk vector store-ba, ha klasszifikáció szerint adatbázisba illik.
