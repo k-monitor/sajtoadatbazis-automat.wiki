@@ -25,3 +25,7 @@ JOIN (SELECT DISTINCT COALESCE(group_id, id) AS selected_group
 ON COALESCE(n.group_id, n.id) = ga.selected_group
 ORDER BY n.cre_time DESC;
 ```
+
+A chromadb alapból nem tud hasonlósági threshold alapján találatok adni, csak a top n találatot. Ezt ki tudjuk küszöbölni azzal, ha mindig megkérjük top n találatra és azokat leszűkítjük azokra, amiknél a hasonlósági score kisebb, mint a threshold.
+
+Csoportosításnál nem csak hasonlóságot akarunk nézni, hanem azt is, hogy azonos napon került ki a cikk.
